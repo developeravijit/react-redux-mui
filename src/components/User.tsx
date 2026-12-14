@@ -195,7 +195,7 @@ const User = () => {
                   >
                     <Edit sx={{ color: "#818cf8" }} />
 
-                    <Typography variant="\1" sx={{ fontWeight: 700 }}>
+                    <Typography variant="h6" sx={{ fontWeight: 700 }}>
                       Update Username
                     </Typography>
                   </Stack>
