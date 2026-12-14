@@ -9,6 +9,7 @@ import {
   CardContent,
   Container,
   Divider,
+  InputAdornment,
   Paper,
   Stack,
   TextField,
@@ -86,14 +87,14 @@ const User = () => {
     >
       <Container maxWidth="sm">
         {/* Header */}
-        <Stack spacing={1} mb={4}>
-          <Stack direction="row" alignItems="center" spacing={1.5}>
+        <Stack spacing={1} sx={{ mb: 4 }}>
+          <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
             <ManageAccounts sx={{ fontSize: 35, color: "#818cf8" }} />
 
             <Typography
               variant="h4"
-              fontWeight={800}
               sx={{
+                fontWeight: 800,
                 background: "linear-gradient(90deg,#818cf8,#c084fc)",
                 backgroundClip: "text",
                 WebkitBackgroundClip: "text",
@@ -133,7 +134,11 @@ const User = () => {
                     mb: 4,
                   }}
                 >
-                  <Stack direction="row" alignItems="center" spacing={2}>
+                  <Stack
+                    direction="row"
+                    spacing={2}
+                    sx={{ alignItems: "center" }}
+                  >
                     <Avatar
                       sx={{
                         width: 65,
@@ -149,13 +154,16 @@ const User = () => {
                     <Box>
                       <Typography
                         variant="h6"
-                        fontWeight={700}
-                        sx={{ color: "white" }}
+                        sx={{ color: "white", fontWeight: 700 }}
                       >
                         {user.name}
                       </Typography>
 
-                      <Stack direction="row" alignItems="center" spacing={0.5}>
+                      <Stack
+                        direction="row"
+                        spacing={0.5}
+                        sx={{ alignItems: "center" }}
+                      >
                         <Email sx={{ fontSize: 15, color: "white" }} />
 
                         <Typography variant="body2" sx={{ color: "white" }}>
@@ -179,11 +187,15 @@ const User = () => {
                 </Paper>
 
                 {/* Update Name */}
-                <Stack spacing={2} mb={4}>
-                  <Stack direction="row" alignItems="center" spacing={1}>
+                <Stack spacing={2} sx={{ mb: 4 }}>
+                  <Stack
+                    direction="row"
+                    spacing={1}
+                    sx={{ alignItems: "center" }}
+                  >
                     <Edit sx={{ color: "#818cf8" }} />
 
-                    <Typography variant="h6" fontWeight={700}>
+                    <Typography variant="\1" sx={{ fontWeight: 700 }}>
                       Update Username
                     </Typography>
                   </Stack>
@@ -223,11 +235,15 @@ const User = () => {
                 <Divider sx={{ borderColor: "#273449", mb: 4 }} />
 
                 {/* Update Email */}
-                <Stack spacing={2} mb={4}>
-                  <Stack direction="row" alignItems="center" spacing={1}>
+                <Stack spacing={2} sx={{ mb: 4 }}>
+                  <Stack
+                    direction="row"
+                    spacing={1}
+                    sx={{ alignItems: "center" }}
+                  >
                     <Email sx={{ color: "#c084fc" }} />
 
-                    <Typography variant="h6" fontWeight={700}>
+                    <Typography variant="\1" sx={{ fontWeight: 700 }}>
                       Update Email
                     </Typography>
                   </Stack>
@@ -281,7 +297,7 @@ const User = () => {
             ) : (
               <>
                 {/* Empty User State */}
-                <Stack alignItems="center" spacing={1.5} mb={4}>
+                <Stack spacing={1.5} sx={{ alignItems: "center", mb: 4 }}>
                   <Avatar
                     sx={{
                       width: 75,
@@ -293,14 +309,14 @@ const User = () => {
                     <Person sx={{ fontSize: 40 }} />
                   </Avatar>
 
-                  <Typography variant="h5" fontWeight={700}>
+                  <Typography variant="\1" sx={{ fontWeight: 700 }}>
                     No User Found
                   </Typography>
 
                   <Typography
                     variant="body2"
                     color="grey.500"
-                    textAlign="center"
+                    sx={{ textAlign: "center" }}
                   >
                     Add user information to get started.
                   </Typography>
@@ -325,10 +341,14 @@ const User = () => {
                     placeholder="Enter username"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    InputProps={{
-                      startAdornment: (
-                        <Person sx={{ mr: 1, color: "grey.500" }} />
-                      ),
+                    slotProps={{
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <Person sx={{ color: "grey.500" }} />
+                          </InputAdornment>
+                        ),
+                      },
                     }}
                     sx={{
                       "& .MuiInputBase-root": { color: "white" },
@@ -346,10 +366,14 @@ const User = () => {
                     placeholder="Enter email address"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    InputProps={{
-                      startAdornment: (
-                        <Email sx={{ mr: 1, color: "grey.500" }} />
-                      ),
+                    slotProps={{
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <Email sx={{ color: "grey.500" }} />
+                          </InputAdornment>
+                        ),
+                      },
                     }}
                     sx={{
                       "& .MuiInputBase-root": { color: "white" },
@@ -383,11 +407,9 @@ const User = () => {
 
         {/* Footer */}
         <Typography
-          textAlign="center"
           color="grey.600"
           variant="caption"
-          mt={3}
-          display="block"
+          sx={{ textAlign: "center", mt: 3, display: "block" }}
         >
           Powered by Redux Toolkit + Material UI
         </Typography>

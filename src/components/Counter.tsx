@@ -19,8 +19,6 @@ import {
   RemoveCircleOutlined,
 } from "@mui/icons-material";
 
-
-
 import { useAppDispatch, useAppSelector } from "../app/hook";
 import {
   decrement,
@@ -64,7 +62,7 @@ const Counter = () => {
     >
       <Container maxWidth="sm">
         {/* Header */}
-        <Stack alignItems="center" spacing={2} mb={5}>
+        <Stack spacing={2} sx={{ alignItems: "center", mb: 5 }}>
           <Chip
             icon={<Bolt sx={{ color: "#a78bfa !important" }} />}
             label="Redux Toolkit + TypeScript"
@@ -78,9 +76,9 @@ const Counter = () => {
 
           <Typography
             variant="h3"
-            fontWeight={800}
-            textAlign="center"
             sx={{
+              fontWeight: 800,
+              textAlign: "center",
               background: "linear-gradient(90deg,#818cf8,#c084fc,#f0abfc)",
               backgroundClip: "text",
               WebkitBackgroundClip: "text",
@@ -90,7 +88,7 @@ const Counter = () => {
             Redux Counter
           </Typography>
 
-          <Typography color="grey.500" textAlign="center">
+          <Typography sx={{ color: "grey.500", textAlign: "center" }}>
             Learn state management through interactive actions.
           </Typography>
         </Stack>
@@ -109,16 +107,18 @@ const Counter = () => {
             {/* Card Header */}
             <Stack
               direction="row"
-              justifyContent="space-between"
-              alignItems="center"
-              mb={4}
+              sx={{
+                justifyContent: "space-between",
+                alignItems: "center",
+                mb: 4,
+              }}
             >
               <Box>
-                <Typography variant="caption" color="grey.500">
+                <Typography variant="caption" sx={{ color: "grey.500" }}>
                   CURRENT STATE
                 </Typography>
 
-                <Typography variant="h6" fontWeight={700}>
+                <Typography variant="h6" sx={{ fontWeight: 700 }}>
                   Counter Value
                 </Typography>
               </Box>
@@ -145,14 +145,17 @@ const Counter = () => {
                 textAlign: "center",
               }}
             >
-              <Typography variant="overline" color="grey.500" letterSpacing={4}>
+              <Typography
+                variant="overline"
+                sx={{ color: "grey.500", letterSpacing: 4 }}
+              >
                 TOTAL COUNT
               </Typography>
 
               <Typography
                 variant="h1"
-                fontWeight={800}
                 sx={{
+                  fontWeight: 800,
                   my: 2,
                   fontSize: { xs: "4.5rem", sm: "6rem" },
                   background: "linear-gradient(90deg,#818cf8,#c084fc)",
@@ -174,7 +177,7 @@ const Counter = () => {
             </Box>
 
             {/* Main Actions */}
-            <Stack direction="row" spacing={2} mt={4}>
+            <Stack direction="row" spacing={2} sx={{ mt: 4 }}>
               <Button
                 fullWidth
                 variant="contained"
@@ -209,7 +212,7 @@ const Counter = () => {
             </Stack>
 
             {/* Secondary Actions */}
-            <Stack direction="row" spacing={2} mt={2}>
+            <Stack direction="row" spacing={2} sx={{ mt: 2 }}>
               <Button
                 fullWidth
                 variant="outlined"
@@ -245,10 +248,12 @@ const Counter = () => {
             {/* Footer */}
             <Stack
               direction="row"
-              justifyContent="space-between"
-              alignItems="center"
+              sx={{
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
             >
-              <Typography variant="caption" color="grey.500">
+              <Typography variant="caption" sx={{ color: "grey.500" }}>
                 Powered by Redux Toolkit
               </Typography>
 
@@ -263,7 +268,7 @@ const Counter = () => {
         </Card>
 
         {/* Learning Information */}
-        <Stack direction="row" spacing={2} mt={3}>
+        <Stack direction="row" spacing={2} sx={{ mt: 3 }}>
           {["Dispatch", "Reducer", "Store"].map((item, index) => (
             <Card
               key={item}
@@ -276,11 +281,14 @@ const Counter = () => {
               }}
             >
               <CardContent sx={{ p: 2 }}>
-                <Typography variant="h5" fontWeight={800} color="#a78bfa">
+                <Typography
+                  variant="h5"
+                  sx={{ fontWeight: 800, color: "#a78bfa" }}
+                >
                   0{index + 1}
                 </Typography>
 
-                <Typography variant="caption" color="grey.400">
+                <Typography variant="caption" sx={{ color: "grey.400" }}>
                   {item}
                 </Typography>
               </CardContent>
