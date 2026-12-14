@@ -1,42 +1,45 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 interface User {
-    name: String
-    email: String
+  name: string;
+  email: string;
 }
 
-interface userState {
-    user: User | null;
+interface UserState {
+  user: User | null;
 }
 
-const initialState: userState = {
-    user: null
-}
+const initialState: UserState = {
+  user: null,
+};
 
 const userSlice = createSlice({
-    name: "user",
+  name: "user",
+  initialState,
+  reducers: {
+    setUser: (state, action: PayloadAction<User>) => {
+      state.user = action.payload;
+    },
 
-    initialState,
+    updateUserName: (state, action: PayloadAction<string>) => {
+      if (state.user) {
+        state.user.name = action.payload;
+      }
+    },
 
-    reducers: {
-        setUser: (state, action: PayloadAction<User>) => {
-            state.user = action.payload
-        },
+    updateEmail: (state, action: PayloadAction<string>) => {
+      if (state.user) {
+        state.user.email = action.payload;
+      }
+    },
 
-        updateUserName: (state, action: PayloadAction<string>) => {
-            state.user.name = action.payload
-        },
+    clearUser: (state) => {
+      state.user = null;
+    },
+  },
+});
 
-        updateEmail: (state, action: PayloadAction<string>) => {
-            state.user.email = action.payload
-        },
-        clearUser: (state) => {
-            state.user = null
-        }
+export const { setUser, updateUserName, updateEmail, clearUser } =
+  userSlice.actions;
 
-    }
-})
-
-
-export const { setUser, updateUserName, updateEmail, clearUser } = userSlice.actions
-export const userReducer = userSlice.reducer
+export const userReducer = userSlice.reducer;

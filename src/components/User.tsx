@@ -243,7 +243,7 @@ const User = () => {
                   >
                     <Email sx={{ color: "#c084fc" }} />
 
-                    <Typography variant="\1" sx={{ fontWeight: 700 }}>
+                    <Typography variant="h6" sx={{ fontWeight: 700 }}>
                       Update Email
                     </Typography>
                   </Stack>
@@ -309,7 +309,7 @@ const User = () => {
                     <Person sx={{ fontSize: 40 }} />
                   </Avatar>
 
-                  <Typography variant="\1" sx={{ fontWeight: 700 }}>
+                  <Typography variant="h5" sx={{ fontWeight: 700 }}>
                     No User Found
                   </Typography>
 
